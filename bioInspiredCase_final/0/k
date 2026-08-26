@@ -1,0 +1,25 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0.375;
+
+boundaryField
+{
+    defaultFaces
+    {
+        type            freestream;
+        freestreamValue uniform 0.375;
+    }
+
+    main
+    {
+        type            kqRWallFunction;
+        value           uniform 0.375;
+    }
+}
